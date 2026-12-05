@@ -36,9 +36,9 @@ import argparse
 import json
 
 
-def npv(flows, rate_pct):
+def npv(flows, rate_pct, start_year=1):
     r = rate_pct / 100
-    return sum(cf / ((1 + r) ** t) for t, cf in enumerate(flows))
+    return sum(cf / ((1 + r) ** t) for t, cf in enumerate(flows, start=start_year))
 
 
 def money(x):
